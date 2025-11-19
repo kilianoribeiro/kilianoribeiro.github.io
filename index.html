@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbara Knust - Begegnung mit der Farbe</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'LetterGothicStd';
+            /* Platzhalter für echte Font-Datei */
+            src: local('Letter Gothic Std'), local('LetterGothicStd'), url('https://fonts.gstatic.com/s/courierprime/v9/u-450q2lgwslOqpF_6gQ8kELaw9pWG_.woff2') format('woff2'); 
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        body {
+            font-family: 'LetterGothicStd', 'Courier Prime', monospace;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex; 
+            justify-content: flex-end; 
+            flex-wrap: wrap;
+            padding: 2rem 3rem;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            gap: 2rem;
+            position: absolute; /* Absolute damit es über dem Hero liegt */
+            top: 0;
+            right: 0;
+            width: 100%;
+            z-index: 50;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #000;
+            text-transform: uppercase;
+            padding-bottom: 2px;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+             border-bottom: 1px solid #000;
+        }
+
+        /* Sektionen */
+        .content-section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #000000; /* Die Trennlinie */
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        
+        /* Desktop: Layout abwechselnd */
+        @media (min-width: 768px) {
+            .content-section {
+                flex-direction: row;
+                align-items: flex-start;
+                padding: 7rem 0;
+                gap: 4rem;
+            }
+            
+            /* Wenn Bild links sein soll (z.B. Werke, Ansatz) */
+            .content-section.img-left {
+                flex-direction: row-reverse;
+            }
+            
+            .text-block {
+                flex: 1;
+            }
+            .img-block {
+                flex: 1;
+            }
+        }
+
+        /* Button Style ("mehr erfahren") */
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid #000;
+            padding: 0.5rem 1.5rem;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: lowercase; /* oder uppercase je nach Geschmack */
+            margin-top: 1.5rem;
+            transition: all 0.2s;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Hero Section Höhe */
+        .hero-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Oben Rechts -->
+    <nav class="navbar">
+        <a href="#start" class="nav-link">Start</a>
+        <a href="#aktuelles" class="nav-link">Aktuelles</a>
+        <a href="#werke" class="nav-link">Werke</a>
+        <a href="#ueber-mich" class="nav-link">Über mich</a>
+        <a href="#ansatz" class="nav-link">Mein Ansatz</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+    </nav>
+
+    <!-- 1. HERO SCREEN (Start) -->
+    <section id="start" class="hero-screen">
+        <div class="mb-16">
+            <h2 class="text-lg md:text-xl font-normal text-black mb-6 tracking-widest">Barbara Knust</h2>
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-black tracking-wide">
+                Begegnung mit der Farbe
+            </h1>
+        </div>
+
+        <!-- Der Pfeil nach unten -->
+        <a href="#aktuelles" class="mt-12 cursor-pointer opacity-80 hover:opacity-100 transition-all hover:translate-y-2">
+            <svg width="60" height="30" viewBox="0 0 50 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L25 24L49 1" stroke="black" stroke-width="1"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Container für den Rest der Seite -->
+    <div class="px-6 md:px-12 pb-20">
+
+        <!-- 2. AKTUELLES (Text links, Bild rechts) -->
+        <section id="aktuelles" class="content-section">
+            <div class="text-block">
+                <h2 class="text-2xl font-bold mb-6 tracking-wide">Aktuelles</h2>
+                <p class="text-sm leading-relaxed mb-1 font-bold">Ausstellung</p>
+                <p class="text-sm leading-relaxed mb-1">Farbe in der Wahrnehmung</p>
+                <p class="text-sm leading-relaxed mb-1 text-gray-500">XX.XX.-XX.XX.2025</p>
+                <p class="text-sm leading-relaxed mb-6">im Anthro-Med Ludwigsburg</p>
+                
+                <a href="#" class="btn-outline">mehr erfahren</a>
+            </div>
+            <div class="img-block">
+                <!-- PLATZHALTER BILD (Blau/Orange Abstrakt) -->
+                <div class="w-full aspect-[3/2] bg-blue-800 relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-50 bg-gradient-to-tr from-blue-900 to-orange-400"></div>
+                    <span class="absolute bottom-2 right-2 text-white text-xs">Bild: Aktuelles</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. WERKE (Bild links, Text rechts) -->
+        <!-- "img-left" Klasse sorgt für den Tausch im CSS -->
+        <section id="werke" class="content-section img-left">
+            <div class="text-block">
+                <h2 class="text-2xl font-bold mb-6 tracking-wide">Werke</h2>
+                <p class="text-sm leading-relaxed mb-6 max-w-md">
+                    hier kommt ein Kurztext zu den Werken auf dieser Website, der dann zu allen weiteren führt...
+                </p>
+                <a href="https://ik.imagekit.io/ex6ksvxsvk/Barbara-Knust_Katalog_2025_klein.pdf?updatedAt=1753369668112" target="_blank" class="btn-outline">zum Katalog</a>
+            </div>
+            <div class="img-block">
+                <!-- PLATZHALTER BILD (Blau/Gelb/Weiß Abstrakt) -->
+                <div class="w-full aspect-[3/2] bg-sky-200 relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-60 bg-gradient-to-bl from-blue-500 via-yellow-200 to-white"></div>
+                    <span class="absolute bottom-2 right-2 text-black text-xs">Bild: Werke</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ÜBER MICH (Text links, Bild rechts) -->
+        <section id="ueber-mich" class="content-section">
+            <div class="text-block">
+                <h2 class="text-2xl font-bold mb-6 tracking-wide">Über mich</h2>
+                <p class="text-sm leading-relaxed mb-6 max-w-md">
+                    hier kommt ein Kurztext zu den Werken auf dieser Website, der dann zu allen weiteren führt...
+                </p>
+                <a href="#" class="btn-outline">mehr erfahren</a>
+            </div>
+            <div class="img-block">
+                <!-- PLATZHALTER BILD (Portrait) -->
+                <div class="w-full aspect-[3/2] bg-gray-100 relative flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span class="absolute bottom-2 right-2 text-gray-400 text-xs">Bild: Portrait</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MEIN ANSATZ (Bild links, Text rechts) -->
+        <section id="ansatz" class="content-section img-left">
+            <div class="text-block">
+                <h2 class="text-2xl font-bold mb-6 tracking-wide">Mein Ansatz</h2>
+                <p class="text-sm leading-relaxed mb-6 max-w-md">
+                    hier kommt ein Kurztext zu den Werken auf dieser Website, der dann zu allen weiteren führt...
+                </p>
+                <a href="#" class="btn-outline">mehr erfahren</a>
+            </div>
+            <div class="img-block">
+                <!-- PLATZHALTER BILD (Farbschälchen) -->
+                <div class="w-full aspect-[3/2] bg-stone-200 relative flex items-center justify-center">
+                    <div class="grid grid-cols-3 gap-2 p-4 opacity-30">
+                        <div class="w-8 h-8 rounded-full bg-red-800"></div>
+                        <div class="w-8 h-8 rounded-full bg-yellow-700"></div>
+                        <div class="w-8 h-8 rounded-full bg-green-800"></div>
+                        <div class="w-8 h-8 rounded-full bg-gray-800"></div>
+                        <div class="w-8 h-8 rounded-full bg-blue-900"></div>
+                        <div class="w-8 h-8 rounded-full bg-orange-900"></div>
+                    </div>
+                    <span class="absolute bottom-2 right-2 text-gray-500 text-xs">Bild: Pigmente</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FOOTER (wie im Bild, mit Trennlinie oben drüber) -->
+        <footer id="kontakt" class="border-t border-black pt-12 mt-0">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                
+                <!-- Linke Spalte -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Barbara Knust</h3>
+                    <p class="mb-1">Tel: 07042/4918</p>
+                    <p class="mb-1">barbara.knust@gmx.de</p>
+                    <p>barbara-knust.de</p>
+                </div>
+
+                <!-- Rechte Spalte -->
+                <div class="md:text-right">
+                    <p class="mb-1">Adresse:</p>
+                    <p class="mb-1">Lateinschulgasse 14</p>
+                    <p>71665 Vaihingen/Enz</p>
+                </div>
+            </div>
+            
+            <!-- Impressum / Datenschutz unten rechts -->
+            <div class="flex justify-end gap-4 mt-12 text-[10px] text-gray-500 uppercase tracking-wider">
+                <a href="#" class="hover:text-black">Impressum</a>
+                <a href="#" class="hover:text-black">Datenschutz</a>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
